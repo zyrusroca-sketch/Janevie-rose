@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JANEVIE ROSE</title>
+    <style>
+         body {
+			background-image: url('j.jpg');
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: center;
+			background-attachment: fixed;
+			color: black;
+			font-family: Arial, sans-serif;
+			margin: 40px;
+			position: relative;
+        }
+        .name-shadow {
+            position: absolute;
+            top: 80px;
+            width: 100%;
+            text-align: center;
+            font-size: 100px;
+            color: rgba(0, 0, 0, 0.05);
+            z-index: 0;
+            font-weight: bold;
+            pointer-events: none;
+            user-select: none;
+        }
+        h1 {
+            text-align: center;
+            font-style: italic;
+            animation: fadeSlide 5s ease-out forwards;
+            opacity: 0;
+            position: relative;
+            top: -20px;
+            color: #ff0080;
+            text-shadow: 2px 2px 5px white, 4px 4px 15px #ff69b4;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+        @keyframes fadeSlide {
+            to {
+                opacity: 1;
+                top: 0;
+            }
+        }
+        p {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.6;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+            font-weight: 600;
+            color: #2c3e50;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideIn 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        p:nth-child(2) { animation-delay: 0.5s; }
+        p:nth-child(3) { animation-delay: 1s; }
+        p:nth-child(4) { animation-delay: 1.5s; }
+        p:nth-child(5) { animation-delay: 2s; }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 120px;
+        }
+        .btn-back {
+            background: rgba(108, 117, 125, 0.8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+        .btn-back:hover {
+            background: rgba(108, 117, 125, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+        .btn-continue {
+            background: rgba(40, 167, 69, 0.8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            animation: pulse 2s infinite;
+        }
+        .btn-continue:hover {
+            background: rgba(40, 167, 69, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+            animation: none;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        .btn-logout {
+            background: rgba(220, 53, 69, 0.8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+        .btn-logout:hover {
+            background: rgba(220, 53, 69, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        /* Loading overlay for user interaction */
+        .sound-trigger {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+        .sound-trigger-text {
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding: 30px;
+            border: 2px solid white;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* Music control button */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 0, 128, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .music-control:hover {
+            background: rgba(255, 0, 128, 1);
+            transform: scale(1.1);
+        }
+
+        /* Responsive design for mobile */
+        @media (max-width: 768px) {
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .btn {
+                width: 200px;
+                padding: 15px 20px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sound trigger overlay -->
+    <div class="sound-trigger" id="soundTrigger">
+        <div class="sound-trigger-text">
+            <h2>💕 Click to open your message 💕</h2>
+            <p>Tap anywhere to continue</p>
+        </div>
+    </div>
+
+    <!-- YouTube video embed (hidden) -->
+    <iframe id="youtubePlayer" 
+            width="0" 
+            height="0" 
+            src="https://www.youtube.com/embed/EAWCR7JWwSc?enablejsapi=1&autoplay=1&mute=0&loop=1&playlist=EAWCR7JWwSc"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+            style="display: none;">
+    </iframe>
+
+    <!-- Audio elements for notification sound -->
+    <audio id="notificationSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+
+    <!-- Main heading -->
+    <h1>My 'Janevie 'Babu' Rose Hernan Marjes' ...</h1>
+    
+    <p>My love, my enemy, my sister, my supporter — I love you always from the bottom of my heart. I'm always here to care for you and protect you. Jesus sees how much I love you.</p>
+  
+    <p>Every second, every minute, every hour of my life that I spend with you means everything. I'd never let this opportunity slip away, because I love you more than I love yourself. I can't see myself without you.</p>
+
+    <p>You are always in my heart, and there's no one else. My love belongs to you, without a doubt, without regret. I will give my best to bring back the old Babu and Janevie Rose that I loved so much.</p>
+   
+    <p>I know I've made mistakes, and I'm truly sorry. I ask for your forgiveness and for a second chance to love you better and earn back your trust.</p>
+    
+    <div class="button-container">
+        <button class="btn btn-back" onclick="goBack()">Back</button>
+        <button class="btn btn-continue" onclick="continueAction()">Continue</button>
+    </div>
+
+    <!-- Music control button -->
+    <button class="music-control" id="musicControl" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+    <script>
+        // Create notification sound using Web Audio API
+        function createNotificationSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create a sweet notification sound
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Sweet melody notes (like a gentle chime)
+                const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+                let noteIndex = 0;
+                
+                function playNote() {
+                    if (noteIndex < notes.length) {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        
+                        osc.frequency.setValueAtTime(notes[noteIndex], audioContext.currentTime);
+                        osc.type = 'sine';
+                        
+                        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                        
+                        osc.start(audioContext.currentTime);
+                        osc.stop(audioContext.currentTime + 0.5);
+                        
+                        noteIndex++;
+                        if (noteIndex < notes.length) {
+                            setTimeout(playNote, 300);
+                        }
+                    }
+                }
+                
+                playNote();
+                
+            } catch (error) {
+                console.log('Web Audio API not supported, trying HTML5 audio');
+                // Fallback to trying HTML5 audio
+                const audio = document.getElementById('notificationSound');
+                if (audio) {
+                    audio.play().catch(e => console.log('Audio play failed:', e));
+                }
+            }
+        }
+
+        // Handle the initial sound trigger
+        document.getElementById('soundTrigger').addEventListener('click', function() {
+            // Hide the trigger overlay
+            this.classList.add('hidden');
+            
+            // Play the notification sound first
+            createNotificationSound();
+            
+            // Start YouTube music after a short delay
+            setTimeout(function() {
+                const youtubePlayer = document.getElementById('youtubePlayer');
+                // Reload the iframe to trigger autoplay after user interaction
+                youtubePlayer.src = youtubePlayer.src;
+                document.body.style.overflow = 'auto';
+            }, 1000);
+        });
+
+        // Prevent scrolling while overlay is visible
+        document.body.style.overflow = 'hidden';
+
+        // Music control functionality
+        let isMusicPlaying = true;
+        function toggleMusic() {
+            const youtubePlayer = document.getElementById('youtubePlayer');
+            const musicButton = document.getElementById('musicControl');
+            
+            if (isMusicPlaying) {
+                // Pause music by removing the src
+                youtubePlayer.src = 'about:blank';
+                musicButton.innerHTML = '🔇';
+                musicButton.title = 'Play Music';
+                isMusicPlaying = false;
+            } else {
+                // Resume music
+                youtubePlayer.src = 'https://www.youtube.com/embed/EAWCR7JWwSc?enablejsapi=1&autoplay=1&mute=0&loop=1&playlist=EAWCR7JWwSc';
+                musicButton.innerHTML = '🎵';
+                musicButton.title = 'Pause Music';
+                isMusicPlaying = true;
+            }
+        }
+
+        function goBack() {
+            window.location.href = "vie.html";
+        }
+        
+        function continueAction() {
+            window.location.href = "gallery.html";
+        }
+
+        // Alternative: Play sound when page loads (after user interaction)
+        let hasPlayedSound = false;
+        document.addEventListener('click', function() {
+            if (!hasPlayedSound && document.getElementById('soundTrigger').classList.contains('hidden')) {
+                createNotificationSound();
+                hasPlayedSound = true;
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
+</html>

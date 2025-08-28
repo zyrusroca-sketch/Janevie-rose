@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('a.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-container {
+            backdrop-filter: white(10px);
+            background: rgba(245, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 10px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h2 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: #6c757d;
+            margin: 0;
+        }
+        
+        .form-floating > .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .form-floating > .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+        
+        .form-floating > label {
+            color: #6c757d;
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #FF0000 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            z-index: 10;
+        }
+        
+        .message {
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .message.success {
+            background-color: #d1edff;
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+        
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex justify-content-center align-items-center min-vh-100 p-3">
+        <div class="login-container">
+            <div class="login-header">
+                <h2><i class="fas fa-user-circle me-2"></i>HI BABU</h2>
+                <p class="text-muted">Please open this</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-3 position-relative">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="username" name="janevierose" placeholder="Username" required>
+                        <label for="username"><i class="fas fa-user me-2"></i>Username</label>
+                    </div>
+                </div>
+                
+                <div class="mb-4 position-relative">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                    </div>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <span id="loginText">Sign In</span>
+                        <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Get the input values
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageEl = document.getElementById("message");
+            const loginText = document.getElementById("loginText");
+            const loginSpinner = document.getElementById("loginSpinner");
+            
+            // Show loading state
+            loginText.textContent = "Signing In...";
+            loginSpinner.classList.remove("d-none");
+            
+            // Check if both username and password are "janevierose"
+            if (username === "janevierose" && password === "janevierose") {
+                // Show success message
+                messageEl.className = "message success";
+                messageEl.innerHTML = '<i class="fas fa-check-circle me-2"></i>Login successful! Redirecting...';
+                messageEl.style.display = "block";
+                
+                // Wait for 2 seconds then redirect
+                setTimeout(function() {
+                    window.location.href = "vie.html";
+                }, 2000);
+            } else {
+                // Show error message
+                messageEl.className = "message error";
+                messageEl.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Invalid username or password!';
+                messageEl.style.display = "block";
+                
+                // Reset button state
+                loginText.textContent = "Sign In";
+                loginSpinner.classList.add("d-none");
+                
+                // Hide error message after 2 seconds
+                setTimeout(function() {
+                    messageEl.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
